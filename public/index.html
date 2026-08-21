@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#090d0c" />
+    <meta name="description" content="OpenDebrid is a local-first download cache and media streamer for content you are authorized to access." />
+    <title>OpenDebrid — your local download harbor</title>
+    <link rel="stylesheet" href="/app.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="OpenDebrid home">
+        <span class="brand-mark" aria-hidden="true"><span>O</span></span>
+        <span>OpenDebrid</span>
+      </a>
+      <div class="header-meta">
+        <span class="connection"><i></i><span id="connection-label">Connecting</span></span>
+        <a class="github-link" href="https://github.com/milobeans/opendebrid" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="eyebrow"><span>LOCAL-FIRST</span><span class="eyebrow-rule"></span><span>OPEN SOURCE</span></div>
+        <h1 id="hero-title">Fetch once.<br /><em>Keep it yours.</em></h1>
+        <p>Download and stream files from your own machine—with no subscription, cloud account, or tracking.</p>
+      </section>
+
+      <section class="stats-grid" aria-label="OpenDebrid statistics">
+        <article class="stat"><span>Active</span><strong id="stat-active">0</strong><small>downloads</small></article>
+        <article class="stat"><span>Library</span><strong id="stat-library">0</strong><small>items ready</small></article>
+        <article class="stat"><span>Stored</span><strong id="stat-stored">0 B</strong><small>on this machine</small></article>
+        <article class="stat accent"><span>Monthly cost</span><strong>$0</strong><small>always</small></article>
+      </section>
+
+      <section class="add-panel" aria-labelledby="add-title">
+        <div class="panel-heading">
+          <div><span class="section-number">01</span><h2 id="add-title">Add something</h2></div>
+          <span class="privacy-note">Processed locally</span>
+        </div>
+        <div class="source-tabs" role="tablist" aria-label="Source type">
+          <button class="source-tab active" data-mode="http" role="tab" aria-selected="true">Direct link</button>
+          <button class="source-tab" data-mode="magnet" role="tab" aria-selected="false">Magnet</button>
+          <button class="source-tab" data-mode="torrent" role="tab" aria-selected="false">Torrent file</button>
+        </div>
+
+        <form id="source-form">
+          <div id="text-source" class="source-row">
+            <label class="sr-only" for="source-input">Download source</label>
+            <input id="source-input" type="url" autocomplete="off" spellcheck="false" placeholder="https://example.org/media.mp4" required />
+            <button class="primary-button" type="submit"><span>Add to queue</span><b aria-hidden="true">→</b></button>
+          </div>
+          <label id="torrent-source" class="drop-zone hidden" for="torrent-input">
+            <input id="torrent-input" type="file" accept=".torrent,application/x-bittorrent" />
+            <span class="drop-icon" aria-hidden="true">⇧</span>
+            <span><strong>Drop a .torrent file here</strong><small>or click to choose one · 10 MiB maximum</small></span>
+          </label>
+          <button id="torrent-submit" class="primary-button torrent-submit hidden" type="submit"><span>Add torrent</span><b aria-hidden="true">→</b></button>
+        </form>
+        <p class="use-policy"><span aria-hidden="true">ⓘ</span> Only add material you own, that is public domain, or that you are otherwise authorized to download.</p>
+      </section>
+
+      <section class="content-section" aria-labelledby="queue-title">
+        <div class="section-heading">
+          <div><span class="section-number">02</span><h2 id="queue-title">Queue</h2><span class="count-pill" id="queue-count">0</span></div>
+          <button id="refresh-button" class="quiet-button" type="button">Refresh</button>
+        </div>
+        <div id="queue-list" class="job-list"></div>
+        <div id="queue-empty" class="empty-state">
+          <div class="empty-glyph">↓</div>
+          <h3>Nothing moving yet</h3>
+          <p>Add a direct link, magnet, or torrent file above.</p>
+        </div>
+      </section>
+
+      <section class="content-section library-section" aria-labelledby="library-title">
+        <div class="section-heading">
+          <div><span class="section-number">03</span><h2 id="library-title">Library</h2><span class="count-pill" id="library-count">0</span></div>
+          <span class="section-aside">Ready to stream</span>
+        </div>
+        <div id="library-grid" class="library-grid"></div>
+        <div id="library-empty" class="empty-state compact">
+          <p>Completed downloads will settle here.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>OpenDebrid runs on your hardware.</span>
+      <span>Free software under MIT · No telemetry</span>
+    </footer>
+
+    <dialog id="player-dialog" class="player-dialog">
+      <div class="dialog-heading"><div><small>NOW PLAYING</small><strong id="player-title"></strong></div><button data-close-player aria-label="Close player">×</button></div>
+      <video id="video-player" controls playsinline></video>
+      <audio id="audio-player" controls></audio>
+    </dialog>
+
+    <dialog id="auth-dialog" class="auth-dialog">
+      <form id="auth-form">
+        <span class="brand-mark large" aria-hidden="true"><span>O</span></span>
+        <h2>Unlock OpenDebrid</h2>
+        <p>This server requires the API token configured by its owner.</p>
+        <label for="token-input">API token</label>
+        <input id="token-input" type="password" autocomplete="current-password" required />
+        <button class="primary-button" type="submit"><span>Continue</span><b>→</b></button>
+        <p id="auth-error" class="form-error" role="alert"></p>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

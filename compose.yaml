@@ -1,0 +1,27 @@
+services:
+  opendebrid:
+    build: .
+    image: opendebrid:local
+    restart: unless-stopped
+    environment:
+      HC_HOST: 0.0.0.0
+      HC_PORT: 8787
+      HC_API_TOKEN: ${HC_API_TOKEN:-opendebrid-local}
+      HC_MAX_CONCURRENT: ${HC_MAX_CONCURRENT:-2}
+    ports:
+      - "127.0.0.1:8787:8787"
+    volumes:
+      - opendebrid-downloads:/data/downloads
+      - opendebrid-state:/data/state
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 20s
+
+volumes:
+  opendebrid-downloads:
+  opendebrid-state:
